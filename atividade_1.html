@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício aula 17</title>
+    <style>
+        #caixa { margin: 20px; }
+    </style>
+</head>
+<body>
+    <button onclick="criarTexto()">Clique aqui!</button>
+    <div id="caixa"></div>
+
+    <script>
+        function criarTexto() {
+            let texto = document.createElement('p');
+            texto.textContent = 'Novo elemento criado!';
+            document.getElementById('caixa').appendChild(texto);
+        }
+    </script>
+</body>
+</html>

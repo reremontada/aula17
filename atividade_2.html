@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta CEP</title>
+    <style>
+        .resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Consulta de CEP</h1>
+    <form id="formCEP">
+        <input type="text" id="cepInput" placeholder="Digite o CEP (apenas números)" maxlength="8">
+        <button type="submit">Buscar</button>
+    </form>
+    
+    <div id="resultadoCEP" class="resultado"></div>
+
+    <script>
+        document.getElementById('formCEP').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const cep = document.getElementById('cepInput').value.replace(/\D/g,'');
+            const resultadoDiv = document.getElementById('resultadoCEP');
+            
+            if(cep.length !== 8) {
+                resultadoDiv.textContent = 'CEP deve conter 8 dígitos';
+                return;
+            }
+
+            resultadoDiv.textContent = 'Buscando...';
+            
+            try {
+                const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const dados = await resposta.json();
+                
+                if(dados.erro) {
+                    resultadoDiv.textContent = 'CEP não encontrado';
+                } else {
+                    resultadoDiv.innerHTML = `
+                        <strong>Endereço:</strong> ${dados.logradouro || ''}<br>
+                        <strong>Bairro:</strong> ${dados.bairro || ''}<br>
+                        <strong>Cidade/UF:</strong> ${dados.localidade}/${dados.uf}
+                    `;
+                }
+            } catch {
+                resultadoDiv.textContent = 'Erro na requisição';
+            }
+        });
+    </script>
+</body>
+</html>
